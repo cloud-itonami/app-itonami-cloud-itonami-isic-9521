@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-952-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9521",
+  "ontologySha256": "f304e0b413e6fdbc2810f8d3945a6ca73c2c91d587915cd5bb258e8901c6f6a2",
+  "ontologyMetadataSha256": "f938093b13814c1b8f7d1700a3970840bbf76261323ba8402494c6eb4abefdaf",
+  "sdkTreeSha256": "66f54c7b84967bbd82d8aa592a2fb6bae6e0e8dc6dc1bb72d49927d14441d4e2",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fcc70af6793d7dea7c4d5e958afe7bc60348abf24da320892af9f80a64a46e4b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2a62fed60294efa2a7e20d4d124c407ea962197505ad1945e4b4bef9ce527bc9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "614a4b6a86dd16bcdf2d70308d06ab8ced8242f24a32f0d20495df7509a13901"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceRepairPhase.ts",
+      "sha256": "1994b8683706f2aed081a5d62f9082a8e6fdfdd7d7ed3bf3bfa2b7132eac27f7"
+    },
+    {
+      "path": "sdk/ontology/actions/completeDeviceReturn.ts",
+      "sha256": "b7d90702fe600613e5f61379e66765edd95ded3b8aa72a23605b6d49a4a6c928"
+    },
+    {
+      "path": "sdk/ontology/actions/conductSafetyScreening.ts",
+      "sha256": "79476aa8b38f0ef81baadf747da67b418cc62ba9bc396aa5447f39ab0662b637"
+    },
+    {
+      "path": "sdk/ontology/actions/openRepairTicket.ts",
+      "sha256": "80fdb73885832a0cfe8e7eb73140b9d766220e9ecb5028e9a33bbf37ea31b8b4"
+    },
+    {
+      "path": "sdk/ontology/actions/registerRepairShop.ts",
+      "sha256": "3b3662164d6311ed38b819e19dedaa5e707053b94a40e0f1526d9b2a35acadfd"
+    },
+    {
+      "path": "sdk/ontology/actions/runJurisdictionCheck.ts",
+      "sha256": "ebe9238a1f04bf67d26f6035a1e1ffb77104f4fb5251709312cadfe336363028"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "be0a4b81d4b2711285b75b5d259bc71da7dfe5eff90215a9c4deef75a469254c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2947bce7c35ff461645cef31c35e7adc3e999c2ec77aeb12e23888f774154935"
+    },
+    {
+      "path": "sdk/ontology/objects/DeviceReturn.ts",
+      "sha256": "836a6d7d041203bc6a7f57911bccd84d2ad03402f4d4731449024ca4b7c85fb1"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "a805aece7b9b8079aef37a37f3334c7c28a23f970e5ecbcd3deeebeefd2b538e"
+    },
+    {
+      "path": "sdk/ontology/objects/RepairOperation.ts",
+      "sha256": "eca269b6dd793d220e92af4077f96dac3d7ad024cbdb397a553f13d0149b095d"
+    },
+    {
+      "path": "sdk/ontology/objects/RepairShopRegistry.ts",
+      "sha256": "bc6922ca89e411e77f4e3b22bbcd87bf8841953a14642f90990fa0a7695816c3"
+    },
+    {
+      "path": "sdk/ontology/objects/RepairTicket.ts",
+      "sha256": "58d1f3d73d3dd7f884e5517d0f54292b051d61b6f53bb3c96d7af4348af6ce17"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyScreening.ts",
+      "sha256": "6e61109d7cb94bab1d67d2db69b776a40c882679a80eb2c63772d07d1d32ced3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
