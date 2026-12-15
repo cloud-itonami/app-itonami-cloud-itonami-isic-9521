@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9521
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.repairconsumerelectronics.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9521")
+  (:iri-base "https://itonami.cloud/ns/repair-consumer-electronics#")
+
+  (class :repair-consumer-electronics/RepairTicket
+    (:extends [:kotoba/Resource])
+    (:implements [:repair-consumer-electronics/DomainGovernedArtifact])
+    (:primary-key :repair-consumer-electronics/ticketId)
+    (:required [:repair-consumer-electronics/ticketId :repair-consumer-electronics/deviceModel :repair-consumer-electronics/deviceSerial :repair-consumer-electronics/faultDescription :repair-consumer-electronics/intakeTimestamp :repair-consumer-electronics/status :repair-consumer-electronics/estimatedCost :repair-consumer-electronics/shopId])
+    (:invariant "A RepairTicket must transition through open → in-progress → completed → returned in strict order; no backward transitions are permitted.")
+    (:meaning "governor"))
+
+  (class :repair-consumer-electronics/JurisdictionAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:repair-consumer-electronics/DomainGovernedArtifact])
+    (:primary-key :repair-consumer-electronics/assessmentId)
+    (:required [:repair-consumer-electronics/assessmentId :repair-consumer-electronics/jurisdictionCode :repair-consumer-electronics/warrantyStatus :repair-consumer-electronics/safetyClearance :repair-consumer-electronics/assessmentTimestamp :repair-consumer-electronics/regulatoryNotes :repair-consumer-electronics/ticketId])
+    (:invariant "A DeviceReturn may only be created when the linked SafetyScreening has overallPass = true; returns without passing screening are forbidden.")
+    (:meaning "invariant"))
+
+  (class :repair-consumer-electronics/RepairOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:repair-consumer-electronics/DomainGovernedArtifact])
+    (:primary-key :repair-consumer-electronics/operationId)
+    (:required [:repair-consumer-electronics/operationId :repair-consumer-electronics/phaseName :repair-consumer-electronics/startedAt :repair-consumer-electronics/completedAt :repair-consumer-electronics/technicianId :repair-consumer-electronics/partsUsed :repair-consumer-electronics/outcome :repair-consumer-electronics/ticketId])
+    (:invariant "RepairOperations on a single ticket must follow the canonical phase sequence: diagnosis → disassembly → component-replacement → reassembly →")
+    (:meaning "invariant"))
+
+  (class :repair-consumer-electronics/SafetyScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:repair-consumer-electronics/DomainGovernedArtifact])
+    (:primary-key :repair-consumer-electronics/screeningId)
+    (:required [:repair-consumer-electronics/screeningId :repair-consumer-electronics/screeningTimestamp :repair-consumer-electronics/electricalTestResult :repair-consumer-electronics/mechanicalTestResult :repair-consumer-electronics/thermalTestResult :repair-consumer-electronics/overallPass :repair-consumer-electronics/screeningScore :repair-consumer-electronics/operationId])
+    (:invariant "A RepairShopRegistry may not have more active RepairTickets linked than its maxConcurrentTickets value.")
+    (:meaning "invariant"))
+
+  (class :repair-consumer-electronics/DeviceReturn
+    (:extends [:kotoba/Resource])
+    (:implements [:repair-consumer-electronics/DomainGovernedArtifact])
+    (:primary-key :repair-consumer-electronics/returnId)
+    (:required [:repair-consumer-electronics/returnId :repair-consumer-electronics/returnTimestamp :repair-consumer-electronics/finalCost :repair-consumer-electronics/customerSignature :repair-consumer-electronics/returnCondition :repair-consumer-electronics/warrantyExtended :repair-consumer-electronics/screeningId])
+    (:invariant "No RepairOperation may be started on a ticket until its linked JurisdictionAssessment has safetyClearance = true.")
+    (:meaning "invariant"))
+
+  (class :repair-consumer-electronics/RepairShopRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:repair-consumer-electronics/DomainGovernedArtifact])
+    (:primary-key :repair-consumer-electronics/shopId)
+    (:required [:repair-consumer-electronics/shopId :repair-consumer-electronics/shopName :repair-consumer-electronics/certificationLevel :repair-consumer-electronics/maxConcurrentTickets :repair-consumer-electronics/registeredAt :repair-consumer-electronics/active :repair-consumer-electronics/governorProfile])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Master registry of repair-shop operators, their capabilities, certifications, and governance profile."))
+
+  (relation :repair-consumer-electronics/ticketHasAssessment
+    (:from :repair-consumer-electronics/RepairTicket)
+    (:to :repair-consumer-electronics/JurisdictionAssessment)
+    (:foreign-key :repair-consumer-electronics/ticketId))
+
+  (relation :repair-consumer-electronics/ticketHasOperations
+    (:from :repair-consumer-electronics/RepairTicket)
+    (:to :repair-consumer-electronics/RepairOperation)
+    (:foreign-key :repair-consumer-electronics/ticketId))
+
+  (relation :repair-consumer-electronics/operationFollowedByScreening
+    (:from :repair-consumer-electronics/RepairOperation)
+    (:to :repair-consumer-electronics/SafetyScreening)
+    (:foreign-key :repair-consumer-electronics/operationId))
+
+  (relation :repair-consumer-electronics/screeningEnablesReturn
+    (:from :repair-consumer-electronics/SafetyScreening)
+    (:to :repair-consumer-electronics/DeviceReturn)
+    (:foreign-key :repair-consumer-electronics/screeningId))
+
+  (relation :repair-consumer-electronics/shopOperatesTicket
+    (:from :repair-consumer-electronics/RepairShopRegistry)
+    (:to :repair-consumer-electronics/RepairTicket)
+    (:foreign-key :repair-consumer-electronics/shopId))
+
+  (action :repair-consumer-electronics/open-repair-ticket
+    (:target :repair-consumer-electronics/RepairTicket)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new repair ticket from customer intake, capturing device details and fault description."))
+
+  (action :repair-consumer-electronics/run-jurisdiction-check
+    (:target :repair-consumer-electronics/JurisdictionAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluate a device against applicable jurisdiction rules and warranty status to determine repair eligibility."))
+
+  (action :repair-consumer-electronics/advance-repair-phase
+    (:target :repair-consumer-electronics/RepairOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a repair operation to the next phase in the pipeline, recording timing and outcome."))
+
+  (action :repair-consumer-electronics/conduct-safety-screening
+    (:target :repair-consumer-electronics/SafetyScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute post-repair electrical, mechanical, and thermal safety tests on a repaired device."))
+
+  (action :repair-consumer-electronics/complete-device-return
+    (:target :repair-consumer-electronics/DeviceReturn)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize the return of a repaired device to the customer, recording handoff and billing."))
+
+  (action :repair-consumer-electronics/register-repair-shop
+    (:target :repair-consumer-electronics/RepairShopRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Onboard a new repair shop operator with certification and governance profile."))
+
+)
