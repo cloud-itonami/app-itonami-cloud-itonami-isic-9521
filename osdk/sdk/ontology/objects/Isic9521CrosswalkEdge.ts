@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RepairTicket } from './RepairTicket.js';
+import type { Isic9521ConceptNode } from './Isic9521ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RepairShopRegistry {
+export namespace Isic9521CrosswalkEdge {
   export type PropertyKeys =
-    | 'active'
-    | 'certificationLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorProfile'
-    | 'maxConcurrentTickets'
-    | 'registeredAt'
-    | 'shopId'
-    | 'shopName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly tickets: RepairTicket.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic9521ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'ConceptNodeId'
      */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace RepairShopRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorProfile'
+     *   display name: 'MappingRelation'
      */
-    readonly governorProfile: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxConcurrentTickets'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maxConcurrentTickets: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShopId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly shopId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShopName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly shopName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace RepairShopRegistry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RepairShopRegistry, RepairShopRegistry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9521CrosswalkEdge, Isic9521CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepairShopRegistry.Props = keyof RepairShopRegistry.Props,
-  > = $Osdk.Instance<RepairShopRegistry, OPTIONS, K>;
+    K extends keyof Isic9521CrosswalkEdge.Props = keyof Isic9521CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic9521CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepairShopRegistry.Props = keyof RepairShopRegistry.Props,
+    K extends keyof Isic9521CrosswalkEdge.Props = keyof Isic9521CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RepairShopRegistry extends $ObjectTypeDefinition {
+export interface Isic9521CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RepairShopRegistry';
-  primaryKeyApiName: 'shopId';
+  apiName: 'Isic9521CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RepairShopRegistry.ObjectSet;
-    props: RepairShopRegistry.Props;
-    linksType: RepairShopRegistry.Links;
-    strictProps: RepairShopRegistry.StrictProps;
-    requiredProps: 'shopId';
-    apiName: 'RepairShopRegistry';
-    description: 'Master registry of repair-shop operators, their capabilities, certifications, and governance profile.';
-    displayName: 'Repair Shop Registry';
+    objectSet: Isic9521CrosswalkEdge.ObjectSet;
+    props: Isic9521CrosswalkEdge.Props;
+    linksType: Isic9521CrosswalkEdge.Links;
+    strictProps: Isic9521CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic9521CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-9521 concepts to external registries.';
+    displayName: 'ISIC-9521 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +160,42 @@ export interface RepairShopRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tickets: $ObjectMetadata.Link<RepairTicket, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic9521ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'shopId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'ConceptNodeId'
        */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface RepairShopRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorProfile'
+       *   display name: 'MappingRelation'
        */
-      governorProfile: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxConcurrentTickets'
+       *   display name: 'OntologyVerificationState'
        */
-      maxConcurrentTickets: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShopId'
+       *   display name: 'TargetConceptCode'
        */
-      shopId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShopName'
+       *   display name: 'TargetSchemeCode'
        */
-      shopName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface RepairShopRegistry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RepairShopRegistry';
+    rid: 'ri.Isic9521CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'shopId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RepairShopRegistry = {
+export const Isic9521CrosswalkEdge = {
   type: 'object',
-  apiName: 'RepairShopRegistry',
+  apiName: 'Isic9521CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'shopId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RepairShopRegistry',
+    rid: 'ri.Isic9521CrosswalkEdge',
   },
-} satisfies RepairShopRegistry & { internalDoNotUseMetadata: { rid: string } } as RepairShopRegistry;
+} satisfies Isic9521CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic9521CrosswalkEdge;
