@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RepairTicket } from './RepairTicket.js';
-import type { SafetyScreening } from './SafetyScreening.js';
+import type { Isic9521SchemeEntry } from './Isic9521SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RepairOperation {
+export namespace Isic9521Receipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operationId'
-    | 'outcome'
-    | 'partsUsed'
-    | 'phaseName'
-    | 'startedAt'
-    | 'technicianId'
-    | 'ticketId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly screenings: SafetyScreening.ObjectSet;
-    readonly ticket: $SingleLinkAccessor<RepairTicket>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9521SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,45 +70,39 @@ export namespace RepairOperation {
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Outcome'
+     *   display name: 'ReceiptId'
      */
-    readonly outcome: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PartsUsed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly partsUsed: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'RootCid'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TechnicianId'
+     *   display name: 'StorageBackend'
      */
-    readonly technicianId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TicketId'
-     */
-    readonly ticketId: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,38 +115,44 @@ export namespace RepairOperation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RepairOperation, RepairOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9521Receipt, Isic9521Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepairOperation.Props = keyof RepairOperation.Props,
-  > = $Osdk.Instance<RepairOperation, OPTIONS, K>;
+    K extends keyof Isic9521Receipt.Props = keyof Isic9521Receipt.Props,
+  > = $Osdk.Instance<Isic9521Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepairOperation.Props = keyof RepairOperation.Props,
+    K extends keyof Isic9521Receipt.Props = keyof Isic9521Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RepairOperation extends $ObjectTypeDefinition {
+export interface Isic9521Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RepairOperation';
-  primaryKeyApiName: 'operationId';
+  apiName: 'Isic9521Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RepairOperation.ObjectSet;
-    props: RepairOperation.Props;
-    linksType: RepairOperation.Links;
-    strictProps: RepairOperation.StrictProps;
-    requiredProps: 'operationId';
-    apiName: 'RepairOperation';
-    description: 'A discrete repair step or phase executed on a device, tracked through the repairshop operation pipeline.';
-    displayName: 'Repair Operation';
+    objectSet: Isic9521Receipt.ObjectSet;
+    props: Isic9521Receipt.Props;
+    linksType: Isic9521Receipt.Links;
+    strictProps: Isic9521Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9521Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9521.';
+    displayName: 'ISIC-9521 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,25 +160,24 @@ export interface RepairOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      screenings: $ObjectMetadata.Link<SafetyScreening, true>;
-      ticket: $ObjectMetadata.Link<RepairTicket, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic9521SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,45 +205,39 @@ export interface RepairOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'OntologyVerificationState'
        */
-      operationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Outcome'
+       *   display name: 'ReceiptId'
        */
-      outcome: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PartsUsed'
+       *   display name: 'RepositoryAnchorId'
        */
-      partsUsed: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'RootCid'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'SchemeEntryId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TechnicianId'
+       *   display name: 'StorageBackend'
        */
-      technicianId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TicketId'
-       */
-      ticketId: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,22 +250,28 @@ export interface RepairOperation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RepairOperation';
+    rid: 'ri.Isic9521Receipt';
     status: 'ACTIVE';
-    titleProperty: 'operationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RepairOperation = {
+export const Isic9521Receipt = {
   type: 'object',
-  apiName: 'RepairOperation',
+  apiName: 'Isic9521Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RepairOperation',
+    rid: 'ri.Isic9521Receipt',
   },
-} satisfies RepairOperation & { internalDoNotUseMetadata: { rid: string } } as RepairOperation;
+} satisfies Isic9521Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9521Receipt;

@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace completeDeviceReturn {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    customerSignature: {
-      displayName: 'CustomerSignature';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,40 +47,40 @@ export namespace completeDeviceReturn {
       nullable: false;
       type: 'string';
     };
-    finalCost: {
-      displayName: 'FinalCost';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    returnCondition: {
-      displayName: 'ReturnCondition';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    returnId: {
-      displayName: 'ReturnId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    returnTimestamp: {
-      displayName: 'ReturnTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    screeningId: {
-      displayName: 'ScreeningId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -83,111 +95,108 @@ export namespace completeDeviceReturn {
       nullable: false;
       type: 'string';
     };
-    warrantyExtended: {
-      displayName: 'WarrantyExtended';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Finalize the return of a repaired device to the customer, recording handoff and billing.
+   * Record a verified crosswalk edge from ISIC-9521.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly customerSignature: ActionParam.PrimitiveType<'string'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly finalCost: ActionParam.PrimitiveType<'double'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly returnCondition?: ActionParam.PrimitiveType<'string'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly returnId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly returnTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly screeningId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly warrantyExtended?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalize the return of a repaired device to the customer, recording handoff and billing.
+     * Record a verified crosswalk edge from ISIC-9521.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: completeDeviceReturn.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<completeDeviceReturn.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Finalize the return of a repaired device to the customer, recording handoff and billing.
+ * Record a verified crosswalk edge from ISIC-9521.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} customerSignature
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} finalCost
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [returnCondition]
- * @param {ActionParam.PrimitiveType<"string">} returnId
- * @param {ActionParam.PrimitiveType<"timestamp">} returnTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [screeningId]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} [warrantyExtended]
  */
-export interface completeDeviceReturn extends ActionDefinition<completeDeviceReturn.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'completeDeviceReturn';
-    description: 'Finalize the return of a repaired device to the customer, recording handoff and billing.';
-    displayName: 'Complete Device Return';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-9521.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      DeviceReturn: {
+      Isic9521CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: completeDeviceReturn.ParamsDefinition;
-    rid: 'ri.action.complete-device-return';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'complete-device-return';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: completeDeviceReturn.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'completeDeviceReturn';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'complete-device-return';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const completeDeviceReturn: completeDeviceReturn = {
-  apiName: 'completeDeviceReturn',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'complete-device-return',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

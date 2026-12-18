@@ -8,20 +8,26 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace runJurisdictionCheck {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessmentId: {
-      displayName: 'AssessmentId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    assessmentTimestamp: {
-      displayName: 'AssessmentTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,28 +53,34 @@ export namespace runJurisdictionCheck {
       nullable: false;
       type: 'string';
     };
-    jurisdictionCode: {
-      displayName: 'JurisdictionCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    regulatoryNotes: {
-      displayName: 'RegulatoryNotes';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    safetyClearance: {
-      displayName: 'SafetyClearance';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    ticketId: {
-      displayName: 'TicketId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -83,21 +95,17 @@ export namespace runJurisdictionCheck {
       nullable: false;
       type: 'string';
     };
-    warrantyStatus: {
-      displayName: 'WarrantyStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Evaluate a device against applicable jurisdiction rules and warranty status to determine repair eligibility.
+   * Confirm ISIC-9521 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly assessmentId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly assessmentTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,87 +115,88 @@ export namespace runJurisdictionCheck {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly regulatoryNotes?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly safetyClearance: ActionParam.PrimitiveType<'boolean'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ticketId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly warrantyStatus: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluate a device against applicable jurisdiction rules and warranty status to determine repair eligibility.
+     * Confirm ISIC-9521 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: runJurisdictionCheck.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<runJurisdictionCheck.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Evaluate a device against applicable jurisdiction rules and warranty status to determine repair eligibility.
+ * Confirm ISIC-9521 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} assessmentId
- * @param {ActionParam.PrimitiveType<"timestamp">} [assessmentTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
- * @param {ActionParam.PrimitiveType<"string">} [regulatoryNotes]
- * @param {ActionParam.PrimitiveType<"boolean">} safetyClearance
- * @param {ActionParam.PrimitiveType<"string">} [ticketId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} warrantyStatus
  */
-export interface runJurisdictionCheck extends ActionDefinition<runJurisdictionCheck.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'runJurisdictionCheck';
-    description: 'Evaluate a device against applicable jurisdiction rules and warranty status to determine repair eligibility.';
-    displayName: 'Run Jurisdiction Check';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISIC-9521 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      JurisdictionAssessment: {
+      Isic9521SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: runJurisdictionCheck.ParamsDefinition;
-    rid: 'ri.action.run-jurisdiction-check';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'run-jurisdiction-check';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: runJurisdictionCheck.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'runJurisdictionCheck';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'run-jurisdiction-check';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const runJurisdictionCheck: runJurisdictionCheck = {
-  apiName: 'runJurisdictionCheck',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'run-jurisdiction-check',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

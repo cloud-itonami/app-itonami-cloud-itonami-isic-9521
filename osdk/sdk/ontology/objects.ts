@@ -1,6 +1,6 @@
-export { DeviceReturn } from './objects/DeviceReturn.js';
-export { JurisdictionAssessment } from './objects/JurisdictionAssessment.js';
-export { RepairOperation } from './objects/RepairOperation.js';
-export { RepairShopRegistry } from './objects/RepairShopRegistry.js';
-export { RepairTicket } from './objects/RepairTicket.js';
-export { SafetyScreening } from './objects/SafetyScreening.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic9521ConceptNode } from './objects/Isic9521ConceptNode.js';
+export { Isic9521CrosswalkEdge } from './objects/Isic9521CrosswalkEdge.js';
+export { Isic9521Receipt } from './objects/Isic9521Receipt.js';
+export { Isic9521SchemeEntry } from './objects/Isic9521SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

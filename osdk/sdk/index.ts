@@ -1,23 +1,16 @@
-export {
-  advanceRepairPhase,
-  completeDeviceReturn,
-  conductSafetyScreening,
-  openRepairTicket,
-  registerRepairShop,
-  runJurisdictionCheck,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  DeviceReturn,
-  JurisdictionAssessment,
-  RepairOperation,
-  RepairShopRegistry,
-  RepairTicket,
-  SafetyScreening,
+  RepositoryAnchor,
+  Isic9521ConceptNode,
+  Isic9521CrosswalkEdge,
+  Isic9521Receipt,
+  Isic9521SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

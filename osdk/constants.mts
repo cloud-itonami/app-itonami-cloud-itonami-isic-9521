@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-9521" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-952-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.repairconsumerelectronics" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic9521" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic9521" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ISIC 9521 Repair Shop Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the consumer-electronics repair lifecycle: ticket intake, jurisdiction assessment, post-repair safety screening, repair completion, and device return." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/repair-consumer-electronics-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-9521 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-9521: cloud-itonami-isic-9521" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic9521ToRepositoryAnchor",
+    "fromObject": "Isic9521SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic9521ToCanonicalParent",
+    "fromObject": "Isic9521SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-9521-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "RepairTicket": "ticketId",
-  "JurisdictionAssessment": "assessmentId",
-  "RepairOperation": "operationId",
-  "SafetyScreening": "screeningId",
-  "DeviceReturn": "returnId",
-  "RepairShopRegistry": "shopId"
+  "Isic9521SchemeEntry": "schemeEntryId",
+  "Isic9521ConceptNode": "conceptNodeId",
+  "Isic9521CrosswalkEdge": "crosswalkEdgeId",
+  "Isic9521Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "open-repair-ticket": {
-    "objectType": "RepairTicket",
-    "primaryKey": "ticketId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic9521SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "run-jurisdiction-check": {
-    "objectType": "JurisdictionAssessment",
-    "primaryKey": "assessmentId"
+  "register-concept-node": {
+    "objectType": "Isic9521ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "advance-repair-phase": {
-    "objectType": "RepairOperation",
-    "primaryKey": "operationId"
-  },
-  "conduct-safety-screening": {
-    "objectType": "SafetyScreening",
-    "primaryKey": "screeningId"
-  },
-  "complete-device-return": {
-    "objectType": "DeviceReturn",
-    "primaryKey": "returnId"
-  },
-  "register-repair-shop": {
-    "objectType": "RepairShopRegistry",
-    "primaryKey": "shopId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic9521CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
